@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.tiroring.myboard.mapper.BoardLikeMapper">
+
+  <!-- 전체 조회 -->
+  <select id="findAll" resultType="BoardLike">
+    SELECT * FROM board_like ORDER BY created_at DESC
+  </select>
+
+  <!-- ID로 조회 -->
+  <select id="findById" resultType="BoardLike">
+    SELECT * FROM board_like WHERE id = #{id}
+  </select>
+
+  <!-- 좋아요/싫어요 등록 -->
+  <insert id="insert" parameterType="BoardLike" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO board_like (board_id, member_id, like_type)
+    VALUES (#{boardId}, #{memberId}, #{likeType})
+  </insert>
+
+  <!-- 좋아요/싫어요 삭제 -->
+  <delete id="delete">
+    DELETE FROM board_like WHERE id = #{id}
+  </delete>
+
+  <!-- 게시글별 좋아요/싫어요 조회 -->
+  <select id="findByBoardId" resultType="BoardLike">
+    SELECT * FROM board_like WHERE board_id = #{boardId}
+  </select>
+
+  <!-- 회원별 좋아요/싫어요 조회 -->
+  <select id="findByMemberId" resultType="BoardLike">
+    SELECT * FROM board_like WHERE member_id = #{memberId}
+  </select>
+
+  <!-- 게시글과 회원으로 조회 (중복 체크용) -->
+  <select id="findByBoardIdAndMemberId" resultType="BoardLike">
+    SELECT * FROM board_like 
+    WHERE board_id = #{boardId} AND member_id = #{memberId}
+  </select>
+
+  <!-- 게시글별 좋아요/싫어요 개수 조회 -->
+  <select id="countByBoardIdAndLikeType" resultType="int">
+    SELECT COUNT(*) FROM board_like 
+    WHERE board_id = #{boardId} AND like_type = #{likeType}
+  </select>
+
+</mapper>

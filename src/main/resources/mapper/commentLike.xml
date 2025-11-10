@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.tiroring.myboard.mapper.CommentLikeMapper">
+
+  <!-- 전체 조회 -->
+  <select id="findAll" resultType="CommentLike">
+    SELECT * FROM comment_like ORDER BY created_at DESC
+  </select>
+
+  <!-- ID로 조회 -->
+  <select id="findById" resultType="CommentLike">
+    SELECT * FROM comment_like WHERE id = #{id}
+  </select>
+
+  <!-- 좋아요/싫어요 등록 -->
+  <insert id="insert" parameterType="CommentLike" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO comment_like (comment_id, member_id, like_type)
+    VALUES (#{commentId}, #{memberId}, #{likeType})
+  </insert>
+
+  <!-- 좋아요/싫어요 삭제 -->
+  <delete id="delete">
+    DELETE FROM comment_like WHERE id = #{id}
+  </delete>
+
+  <!-- 댓글별 좋아요/싫어요 조회 -->
+  <select id="findByCommentId" resultType="CommentLike">
+    SELECT * FROM comment_like WHERE comment_id = #{commentId}
+  </select>
+
+  <!-- 회원별 좋아요/싫어요 조회 -->
+  <select id="findByMemberId" resultType="CommentLike">
+    SELECT * FROM comment_like WHERE member_id = #{memberId}
+  </select>
+
+  <!-- 댓글과 회원으로 조회 (중복 체크용) -->
+  <select id="findByCommentIdAndMemberId" resultType="CommentLike">
+    SELECT * FROM comment_like 
+    WHERE comment_id = #{commentId} AND member_id = #{memberId}
+  </select>
+
+  <!-- 댓글별 좋아요/싫어요 개수 조회 -->
+  <select id="countByCommentIdAndLikeType" resultType="int">
+    SELECT COUNT(*) FROM comment_like 
+    WHERE comment_id = #{commentId} AND like_type = #{likeType}
+  </select>
+
+</mapper>
